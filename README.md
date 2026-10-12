@@ -1,35 +1,22 @@
-# Pharmexa — Pharmaceutical Website
+# Pharmexa — Pharmaceutical Manufacturing Platform
 
-Pharmexa is a pharmaceutical manufacturing website built with **React, Tailwind CSS, Node.js, Express, and MongoDB**.
+Pharmexa is a full-stack pharmaceutical manufacturing platform built to showcase pharmaceutical products and services and manage customer requests, project requests, and internal project workflows.
 
-The project includes a public pharmaceutical website and an internal admin dashboard for managing pharmaceutical products through full CRUD operations.
+The application includes a public-facing website and role-based dashboards for administrators, customer service staff, and team members.
 
----
-
-## Project Structure
-
-```text
-Pharmexa/
-
-├── pharma-website/        # Frontend
-├── server/                # Backend
-└── README.md
-```
-
----
-
-## Technologies
+## Technologies Used
 
 ### Frontend
 
 - React
 - Vite
 - Tailwind CSS
-- React Router
 - Redux Toolkit
+- React Router
 - Axios
 - Lucide React
-- React Toastify
+- Chart.js
+- Swiper
 
 ### Backend
 
@@ -37,594 +24,311 @@ Pharmexa/
 - Express.js
 - MongoDB
 - Mongoose
-- JWT
-- Bcrypt
-- Cookie Parser
-- CORS
-- Dotenv
-
----
+- JWT Authentication
+- bcrypt
+- Multer for file uploads
 
 ## Features
 
-### Public Website
+### 1. Public Website
 
-The public website includes:
+- Browse pharmaceutical products and services.
+- Search and filter products.
+- View product details.
+- Submit contact requests.
+- Submit project requests.
+- Upload PDF attachments with supported request forms.
 
-- Home page
-- Products page
-- Product search
-- Product filtering by:
+### 2. Authentication and Authorization
 
-  - Product Type
-  - Form
-  - Active Substance
+- User registration, login, and logout.
+- Password hashing using bcrypt.
+- JWT-based authentication using HTTP-only cookies.
+- Role-based access control to protect routes and operations.
 
-- Products retrieved from the backend API
-- User registration
-- User login
-- User authentication using JWT
+The application supports the following roles:
 
----
+- `user` — submits requests and views personal project information.
+- `admin` — manages products, services, project requests, and projects.
+- `service` — manages assigned customer service workflows.
+- `teamMember` — views assigned projects and updates permitted project information.
 
-## Admin Dashboard
+### 3. Product Management
 
-The project includes an internal dashboard for product management.
+Administrators can:
 
-The dashboard supports full CRUD operations:
+- Create pharmaceutical products.
+- View the product list and individual product details.
+- Update existing products.
+- Delete products.
+- Manage product information displayed on the public website.
 
-- Create Product
-- View Products
-- Edit Product
-- Delete Product
+### 4. Service Management
 
-Access to the dashboard is restricted to users with the `admin` role.
+Authorized administrators can manage pharmaceutical services through CRUD operations:
 
----
+- Create services.
+- View services.
+- Update service information.
+- Delete services.
 
-## Authentication & Authorization
+### 5. Contact Request Management
 
-The project uses **JWT (JSON Web Tokens)** for user authentication and role-based authorization.
+- Users can submit contact requests through the website.
+- Customer service staff can review and manage submitted requests.
+- Request statuses include `Pending`, `In Progress`, and `Resolved`.
+- Users can attach a PDF document to a contact request.
+- Authorized staff can access uploaded attachments to help process requests.
 
-After a successful login:
+### 6. PDF File Uploads
 
-1. The backend verifies the user's email and password.
-2. A JWT is generated.
-3. The JWT contains the authenticated user's ID and role.
-4. The JWT is stored in an `httpOnly` cookie.
-5. Protected routes verify the JWT before allowing access.
-6. Admin routes additionally check that the user's role is `admin`.
+The application supports **PDF files only** for contact request and project request attachments.
 
-Passwords are securely hashed using **Bcrypt** before being stored in the database.
+- Supported format: `.pdf`
+- Unsupported formats include `.doc`, `.docx`, `.jpg`, `.jpeg`, and `.png`.
+- File uploads are handled using Multer on the backend.
+- Uploaded files are stored on the server and can be accessed by authorized users according to the application's permissions.
 
----
+The backend should validate the file type and enforce an appropriate file-size limit.
 
-## Admin Demo Account
+### 7. Project Request Management
 
-A demo administrator account is provided for evaluation purposes.
+Users can submit project requests containing:
 
-```text
-Email:    rola2002el@gmail.com
-Password: Rola1234
-Role:     admin
-```
+- Project name.
+- Project description.
+- Requested service.
+- Deadline.
+- Optional PDF attachment.
 
-Use these credentials to log in and test the admin dashboard.
+Administrators can:
 
-### Dashboard
+- View submitted project requests.
+- Review request details.
+- Approve or reject requests.
+- Track request statuses.
 
-After logging in, open:
+Project request statuses:
 
-```text
-http://localhost:5173/dashboard
-```
+- `Pending`
+- `Approved`
+- `Rejected`
 
-Then navigate to:
+Approved requests can be used to create projects in the project management system.
 
-```text
-Dashboard → Products
-```
+### 8. Project Management
 
-From the Products section, you can test:
+The project management system connects approved client requests with actual projects.
 
-- Adding a product
-- Viewing products
-- Editing a product
-- Deleting a product
+Administrators can:
 
----
+- Create projects from approved project requests.
+- Assign team members to projects.
+- Update project information and status.
+- Delete projects.
+- Monitor project progress.
 
-## Environment Variables
+Each project includes information such as:
 
-The `.env` file is **not included in this repository** for security reasons.
+- Project name.
+- Description.
+- Client.
+- Assigned team members.
+- Status.
+- Progress percentage.
 
-The backend requires both a MongoDB connection string and a JWT secret key.
+Project statuses:
 
-Create a `.env` file inside the `server` folder:
+- `Not Started`
+- `In Progress`
+- `Completed`
+- `On Hold`
 
-```env
-DATABASE_CONNECTION=your_mongodb_connection_string
-JWT_SECRET_KEY=your_jwt_secret_key
-```
+Project progress is tracked from `0` to `100%`.
 
-Replace:
+### 9. Team Member Dashboard
 
-- `your_mongodb_connection_string` with a valid MongoDB connection string.
-- `your_jwt_secret_key` with a secure secret key used to sign JWT tokens.
+Team members can:
 
-### Important
+- View projects assigned to them.
+- Review project details.
+- Update permitted project fields, such as status and progress.
 
-The actual MongoDB connection string and JWT secret are intentionally excluded from the repository.
+Access is restricted according to the user's role and project assignment.
 
-The `.env` file should not be committed to GitHub.
+### 10. Dashboards and Statistics
 
----
+The application provides dashboard functionality for managing operational workflows.
 
-# Installation
+Dashboard features include:
 
-## 1. Clone the Repository
+- Product and service management.
+- Contact request management.
+- Project request review.
+- Project assignment and tracking.
+- Project statistics and visual charts.
 
-Clone the project and open the project directory.
+## API Endpoints
+
+The following endpoints document the main authentication, project, and project request operations.
+
+### Authentication
+
+| Method | Endpoint           | Description                          |
+| ------ | ------------------ | ------------------------------------ |
+| POST   | `/api/register`    | Register a user                      |
+| POST   | `/api/login`       | Log in                               |
+| GET    | `/api/userDetails` | Get the authenticated user's details |
+| POST   | `/api/logout`      | Log out                              |
+
+### Product Management
+
+Product management is available under the `/api/admin/dashboard` route.
+
+The API supports operations for:
+
+- Creating products.
+- Retrieving all products.
+- Retrieving an individual product.
+- Updating products.
+- Deleting products.
+
+### Project Management
+
+| Method | Endpoint               | Description                                         |
+| ------ | ---------------------- | --------------------------------------------------- |
+| POST   | `/api/projects/create` | Create a project (admin)                            |
+| GET    | `/api/projects`        | Retrieve projects visible to the authenticated user |
+| GET    | `/api/projects/stats`  | Retrieve project statistics                         |
+| PUT    | `/api/projects/:id`    | Update a project according to role permissions      |
+| DELETE | `/api/projects/:id`    | Delete a project (admin)                            |
+
+### Project Requests
+
+| Method | Endpoint                            | Description                           |
+| ------ | ----------------------------------- | ------------------------------------- |
+| POST   | `/api/project-requests/create`      | Submit a project request (user)       |
+| GET    | `/api/project-requests/my-requests` | Retrieve the current user's requests  |
+| GET    | `/api/project-requests/approved`    | Retrieve approved requests (admin)    |
+| GET    | `/api/project-requests`             | Retrieve all project requests (admin) |
+| PUT    | `/api/project-requests/:id/status`  | Update a request's status (admin)     |
+
+Protected endpoints require authentication and the appropriate role.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm.
+- MongoDB database.
+- Git.
+
+### 1. Clone the Repository
 
 ```bash
 git clone <repository-url>
 cd Pharmexa
 ```
 
----
+Replace `<repository-url>` with your repository's actual URL.
 
-## 2. Frontend Setup
-
-Open the frontend folder:
-
-```bash
-cd pharma-website
-```
-
-Install the dependencies:
-
-```bash
-npm install
-```
-
-Start the frontend development server:
-
-```bash
-npm run dev
-```
-
-The frontend will normally run on:
-
-```text
-http://localhost:5173
-```
-
----
-
-## 3. Backend Setup
-
-Open another terminal and go to the server folder:
+### 2. Install Backend Dependencies
 
 ```bash
 cd server
-```
-
-Install the dependencies:
-
-```bash
 npm install
 ```
 
-Create a `.env` file inside the `server` folder:
+### 3. Configure Environment Variables
+
+Create a `.env` file inside the `server` directory and configure the variables required by the backend.
+
+Example:
 
 ```env
 DATABASE_CONNECTION=your_mongodb_connection_string
-JWT_SECRET_KEY=your_jwt_secret_key
+JWT_SECRET_KEY=your_jwt_secret
 ```
 
-Start the backend server:
+Use the exact environment variable names expected by your server configuration. Do not commit your `.env` file to Git.
+
+### 4. Start the Backend
+
+Run the development script defined in `server/package.json`. If the script is named `dev`, use:
 
 ```bash
 npm run dev
 ```
 
-The backend runs on:
+The backend is configured to run on `http://localhost:5000` in the local development setup.
 
-```text
-http://localhost:5000
-```
+### 5. Install Frontend Dependencies
 
----
-
-# Using the Admin Dashboard
-
-To test the complete CRUD functionality:
-
-### Step 1 — Start the Backend
-
-```bash
-cd server
-npm run dev
-```
-
-### Step 2 — Start the Frontend
+Open a second terminal and navigate to the frontend directory:
 
 ```bash
 cd pharma-website
+npm install
+```
+
+### 6. Start the Frontend
+
+```bash
 npm run dev
 ```
 
-### Step 3 — Login
+Vite typically serves the frontend at:
 
-Open the login page and use the demo admin account:
+`http://localhost:5173`
 
-```text
-Email:    rola2002el@gmail.com
-Password: Rola1234
-```
+Make sure the backend is running and the frontend API configuration points to the correct backend URL.
 
-### Step 4 — Open the Dashboard
-
-Go to:
+## Project Structure
 
 ```text
-http://localhost:5173/dashboard
+Pharmexa/
+├── pharma-website/             # React frontend
+│   ├── src/
+│   │   ├── Component/
+│   │   ├── pages/
+│   │   ├── redux/
+│   │   ├── utils/
+│   │   └── ...
+│   ├── package.json
+│   └── ...
+│
+├── server/                     # Node.js and Express backend
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routing/
+│   ├── uploads/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
 ```
 
-### Step 5 — Open Products
+The structure above is a general overview; adjust folder names if your actual repository uses a different structure.
 
-Navigate to:
+## Security Considerations
 
-```text
-Dashboard → Products
-```
+- Passwords are hashed using bcrypt.
+- JWT authentication is used to protect private routes.
+- HTTP-only cookies are used to store the authentication token.
+- Role-based authorization restricts access to protected operations.
+- File uploads should validate PDF content and enforce file-size limits.
+- Sensitive environment variables and database credentials should never be committed to the repository.
+- Production deployment should use secure cookie settings, appropriate CORS configuration, and protected file access.
 
-You can now test the complete product management system.
+## Future Improvements
+
+- Add automated frontend and backend tests.
+- Add CI/CD workflows.
+- Improve API documentation.
+- Add production deployment configuration.
+- Strengthen file validation and upload security.
 
 ---
 
-# Product CRUD Operations
-
-The admin dashboard provides the following operations:
-
-### Create Product
-
-Administrators can add a new pharmaceutical product through the dashboard.
-
-### View Products
-
-Administrators can view all products stored in the MongoDB database.
-
-### Edit Product
-
-Administrators can update the information of an existing product.
-
-### Delete Product
-
-Administrators can delete an existing product.
-
----
-
-# API Endpoints
-
-The product CRUD API is available under:
-
-```text
-/api/admin/dashboard
-```
-
-## Create Product
-
-```http
-POST /api/admin/dashboard/addProduct
-```
-
-Creates a new product.
-
----
-
-## Get All Products
-
-```http
-GET /api/admin/dashboard/products
-```
-
-Returns all products.
-
----
-
-## Get One Product
-
-```http
-GET /api/admin/dashboard/oneProduct/:id
-```
-
-Returns a specific product by its ID.
-
----
-
-## Update Product
-
-```http
-PUT /api/admin/dashboard/editProduct/:id
-```
-
-Updates an existing product.
-
----
-
-## Delete Product
-
-```http
-DELETE /api/admin/dashboard/deleteProduct/:id
-```
-
-Deletes an existing product.
-
----
-
-# Authentication API
-
-## Register
-
-```http
-POST /api/register
-```
-
-Creates a new user account.
-
-Newly registered users receive the default `user` role.
-
----
-
-## Login
-
-```http
-POST /api/login
-```
-
-Authenticates the user and creates a JWT authentication cookie.
-
----
-
-## Get User Details
-
-```http
-GET /api/userDetails
-```
-
-Returns the authenticated user's details.
-
-This endpoint requires authentication.
-
----
-
-## Logout
-
-```http
-POST /api/logout
-```
-
-Logs the user out and clears the authentication cookie.
-
----
-
-# Role-Based Access
-
-The application uses two user roles:
-
-```text
-user
-admin
-```
-
-### User
-
-A regular user can:
-
-- Register
-- Login
-- Access the public website
-- Browse products
-
-### Admin
-
-An administrator can additionally:
-
-- Access the Admin Dashboard
-- Create products
-- View products
-- Edit products
-- Delete products
-
-The admin role is verified on the backend to protect the CRUD API endpoints.
-
----
-
-# Security
-
-The project implements several security measures:
-
-- Passwords are hashed using Bcrypt.
-- Authentication is handled using JWT.
-- JWT tokens are stored in `httpOnly` cookies.
-- Admin routes are protected with role-based authorization.
-- Database credentials are stored in environment variables.
-- JWT secrets are stored in environment variables.
-- The `.env` file is excluded from the repository.
-- Regular users cannot assign themselves the `admin` role during registration.
-
----
-
-# Important Notes
-
-The MongoDB connection and JWT secret are **not included in this repository**.
-
-The `.env` file has intentionally been excluded to prevent exposing:
-
-- MongoDB database credentials
-- JWT secret key
-
-A valid MongoDB connection and JWT secret must be configured before running the backend.
-
-The admin credentials provided in this README are for **demo and evaluation purposes**.
-
----
-
-# Project URLs
-
-### Frontend
-
-```text
-http://localhost:5173
-```
-
-### Admin Dashboard
-
-```text
-http://localhost:5173/dashboard
-```
-
-### Backend
-
-```text
-http://localhost:5000
-```
-
----
-
-# Internship Task
-
-This project was developed as part of a **frontend/backend internship task**.
-
-The project focuses on building a functional pharmaceutical website using React and implementing a backend-connected product management system using Node.js, Express, and MongoDB.
-
-The project demonstrates:
-
-- React frontend development
-- Responsive UI development with Tailwind CSS
-- React Router navigation
-- Redux state management
-- REST API integration
-- MongoDB database integration
-- User authentication
-- JWT-based authorization
-- Role-based access control
-- Secure password hashing
-- Full CRUD operations
-- Admin dashboard development
-
----
-
-## Demo Admin Credentials
-
-```text
-Email:    rola2002el@gmail.com
-Password: Rola1234
-Role:     admin
-```
-
-Use the credentials above to access the dashboard and test the product CRUD functionality.
-
-//task 7
-
-## Customer Service Dashboard
-
-The project also includes a dedicated **Customer Service Dashboard** for managing customer requests and inquiries.
-
-### Customer Service Demo Account
-
-A demo customer service account is provided for evaluation purposes.
-
-```text
-Email:    sallyService@gmail.com
-Password: passwordSally1234
-Role:     service
-```
-
-You can use these credentials to log in and access the Customer Service Dashboard.
-
-### How to Access the Customer Service Dashboard
-
-After logging in with the customer service account:
-
-1. Open the website.
-2. Use the user dropdown menu in the **Navbar**.
-3. A **Customer Service** option will appear for users with the `service` role.
-4. Click **Customer Service** to access the dashboard.
-
-The dashboard is protected and is only accessible to users with the `service` role.
-
-### Customer Request Management
-
-The Customer Service Dashboard allows the service team to manage customer requests submitted through the website.
-
-The implemented functionality includes:
-
-- View all customer requests.
-- View detailed information for each request.
-- Search requests by:
-
-  - Customer name
-  - Email
-  - Company name
-  - Request type
-  - Subject
-
-- Sort requests by:
-
-  - Oldest first
-  - Newest first
-
-- View request status.
-- Update request status.
-- Delete requests.
-- Display the request submission date.
-- View the complete request message and customer information.
-
-### Request Status
-
-Each customer request has one of the following statuses:
-
-```text
-Pending
-In Progress
-Resolved
-```
-
-New requests are automatically created with the `Pending` status.
-
-The Customer Service team can update the status directly from the dashboard.
-
-### Customer Request Information
-
-Each request contains information such as:
-
-- Customer name
-- Email
-- Company name
-- Request type
-- Subject
-- Message
-- Status
-- Submission date
-
-The customer request data is stored in **MongoDB** and retrieved through the backend API.
-
-### Customer Request API
-
-The Customer Service functionality is handled through the following API routes:
-
-```text
-POST   /api/customerService/contact
-GET    /api/customerService/contacts
-GET    /api/customerService/contact/:id
-PUT    /api/customerService/contact/:id/status
-DELETE /api/customerService/contact/:id
-```
-
-The customer can submit a request through the website, while the Customer Service team can view and manage the submitted requests from the dashboard.
-
-### Additional Improvements
-
-The Customer Service Dashboard is already functional, but additional features can be added if needed, such as advanced filtering, pagination, request categories, or additional request-management functionality.
+**Pharmexa — Advancing Medicine Through Precision Manufacturing**
