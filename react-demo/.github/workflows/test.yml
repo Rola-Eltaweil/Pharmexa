@@ -1,0 +1,15 @@
+name: Test Project
+on: push
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v7
+      - name: I nstall node.js
+        uses: actions/setup-node@v7
+        with: node-version:24
+      - name: install dependencies
+        run: ci install
+      - name: reun test
+        run: npm test
