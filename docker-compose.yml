@@ -1,0 +1,20 @@
+services:
+  frontend:
+    build: ./pharma-website
+    ports:
+      - "5173:5173"
+    networks:
+      - mern
+
+  backend:
+    build: ./server
+    ports:
+      - "5000:5000"
+    networks:
+      - mern
+    env_file:
+      - ./server/.env
+
+networks:
+  mern:
+    driver: bridge
