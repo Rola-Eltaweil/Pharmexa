@@ -1,0 +1,9 @@
+name: output-workflow
+on: workflow-dispatch
+
+jobs:
+  info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: output github context
+        run: echo "${{ toJSON (github) }}"
