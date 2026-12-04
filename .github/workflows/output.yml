@@ -1,11 +1,18 @@
 name: output-workflow
-
 on:
+  pull_request:
+    types: opend
   workflow_dispatch:
+  push:
+    branches:
+      - main
+      - "dev-*"
+    paths-ignore:
+      - ".github/workflows/*"
 
 jobs:
   info:
     runs-on: ubuntu-latest
     steps:
       - name: output github context
-        run: echo '${{ toJSON(github) }}'
+        run: echo "${{ toJSON(github) }}"
